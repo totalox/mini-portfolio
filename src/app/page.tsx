@@ -5,6 +5,8 @@ import { useGSAP } from "@gsap/react";
 import { Howl } from "howler";
 import { FaGithub } from "react-icons/fa";
 import { FaLinkedin } from "react-icons/fa";
+import Image from "next/image";
+import ProfileImage from "@/../public/me.png";
 
 export default function Home() {
   const { contextSafe } = useGSAP();
@@ -57,8 +59,31 @@ export default function Home() {
       <main className="hero">
         <div className="hero-grid" aria-hidden="true" />
         <div ref={containerAnim} style={{ opacity: 0 }}>
+          <div
+            style={{
+              display: "flex",
+              justifySelf: "center",
+              margin: 5,
+            }}
+          >
+            <Image
+              src={ProfileImage}
+              width={200}
+              alt="Picture of the author"
+              style={{ userSelect: "none", WebkitUserSelect: "none" }}
+              draggable={false}
+            />
+          </div>
           <div className="hero-content">
-            <h1 className="wordmark">Paulo Leal Muller</h1>
+            <h1 className="wordmark" style={{ margin: 0 }}>
+              Paulo Leal Muller
+            </h1>
+            <h6
+              style={{ marginTop: -4, marginBottom: 16, letterSpacing: 10 }}
+              className="jobMark"
+            >
+              Software Engineer
+            </h6>
             <div className="cta-row">
               <a
                 href="https://github.com/totalox"

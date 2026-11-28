@@ -83,6 +83,13 @@ button {
   }
 }
 
+.jobMark {
+  &::selection {
+    background-color: white;
+    color: black;
+  }
+}
+
 .cta-outline {
   display: inline-flex;
   align-items: center;
