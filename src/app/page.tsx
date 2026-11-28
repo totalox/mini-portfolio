@@ -3,6 +3,8 @@ import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Howl } from "howler";
+import { FaGithub } from "react-icons/fa";
+import { FaLinkedin } from "react-icons/fa";
 
 export default function Home() {
   const { contextSafe } = useGSAP();
@@ -45,7 +47,7 @@ export default function Home() {
   useEffect(() => {
     gsap.to(containerAnim.current, {
       opacity: 1,
-      scale: 2,
+      scale: 1.75,
       duration: 1,
     });
   }, []);
@@ -64,7 +66,8 @@ export default function Home() {
                 className="cta-outline"
                 onClick={animSoundPu}
               >
-                GitHub
+                <FaGithub />
+                Github
               </a>
               <a
                 href="https://www.linkedin.com/in/totalo/"
@@ -73,6 +76,7 @@ export default function Home() {
                 ref={buttonRef}
                 onClick={animSoundPo}
               >
+                <FaLinkedin />
                 Linkedin
               </a>
               <button
