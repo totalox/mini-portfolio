@@ -1,12 +1,11 @@
 "use client";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Howl } from "howler";
 import { FaGithub } from "react-icons/fa";
 import { FaLinkedin } from "react-icons/fa";
-import Image from "next/image";
-import ProfileImage from "@/../public/me.png";
+import confetti from "@hiseb/confetti";
 
 export default function Home() {
   const { contextSafe } = useGSAP();
@@ -21,6 +20,18 @@ export default function Home() {
       overwrite: "auto",
     });
   });
+
+  const [counter, setCounter] = useState(0);
+
+  function sumEffect() {
+    if (counter > 10) {
+      confetti({ count: 1000 });
+      setCounter(9);
+    } else {
+      console.log(counter);
+      setCounter(counter + 1);
+    }
+  }
 
   const animSoundPa = () => {
     const sound = new Howl({
@@ -54,6 +65,11 @@ export default function Home() {
     });
   }, []);
 
+  function handledClick() {
+    animSoundPa();
+    sumEffect();
+  }
+
   return (
     <>
       <main className="hero">
@@ -65,25 +81,18 @@ export default function Home() {
               justifySelf: "center",
               margin: 5,
             }}
-          >
-            <Image
-              src={ProfileImage}
-              width={200}
-              alt="Picture of the author"
-              style={{ userSelect: "none", WebkitUserSelect: "none" }}
-              draggable={false}
-            />
-          </div>
+          ></div>
           <div className="hero-content">
-            <h1 className="wordmark" style={{ margin: 0 }}>
+            <h1
+              className="wordmark"
+              style={{
+                margin: 0,
+                marginBottom: 16,
+              }}
+            >
               Paulo Leal Muller
             </h1>
-            <h6
-              style={{ marginTop: -4, marginBottom: 16, letterSpacing: 10 }}
-              className="jobMark"
-            >
-              Software Engineer
-            </h6>
+
             <div className="cta-row">
               <a
                 href="https://github.com/totalox"
@@ -107,7 +116,7 @@ export default function Home() {
               <button
                 className="cta-outline2"
                 ref={buttonRef}
-                onClick={animSoundPa}
+                onClick={handledClick}
               >
                 Click
               </button>
