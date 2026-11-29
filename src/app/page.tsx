@@ -46,7 +46,6 @@ export default function Home() {
       src: ["/sounds/po.mp3"],
     });
     sound.play();
-    butao();
   };
 
   const animSoundPu = () => {
@@ -54,7 +53,6 @@ export default function Home() {
       src: ["/sounds/pupu.mp3"],
     });
     sound.play();
-    butao();
   };
 
   useEffect(() => {
@@ -107,7 +105,6 @@ export default function Home() {
                 href="https://www.linkedin.com/in/totalo/"
                 target="_blank"
                 className="cta-outline3"
-                ref={buttonRef}
                 onClick={animSoundPo}
               >
                 <FaLinkedin />
