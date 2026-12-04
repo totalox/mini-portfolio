@@ -39,10 +39,13 @@ button {
 }
 
 .hero {
-  min-height: calc(100vh - 56px);
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 24px 16px;
 }
 
 .hero-grid {
@@ -65,18 +68,20 @@ button {
   display: flex;
   flex-direction: column;
   text-align: center;
+  width: 100%;
   max-width: 640px;
 }
 
 .wordmark {
   margin: 0;
-  font-size: clamp(36px, 6vw, 56px);
+  font-size: clamp(32px, 7vw, 56px);
+  line-height: 1.1;
   letter-spacing: 0.04em;
   background: linear-gradient(180deg, #ffffff, #e5e9fa);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  margin-bottom: 30px;
+  margin-bottom: 16px;
   &::selection {
     background-color: white;
     color: black;
@@ -112,6 +117,14 @@ button {
   }
 }
 
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
 .cta-outline2 {
   display: inline-flex;
   align-items: center;
@@ -122,7 +135,6 @@ button {
   background: #f1f3;
   font-size: 14px;
   font-weight: 500;
-  margin-left: 10px;
   user-select: none;
   color: white;
 
@@ -147,7 +159,6 @@ button {
   background: rgba(63, 186, 235, 0.2);
   font-size: 14px;
   font-weight: 500;
-  margin-left: 10px;
   user-select: none;
   color: white;
 
@@ -159,5 +170,20 @@ button {
   &:active {
     background-color: rgba(7, 0, 7, 0.4);
     cursor: default;
+  }
+}
+
+@media (max-width: 480px) {
+  .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cta-outline,
+  .cta-outline2,
+  .cta-outline3 {
+    justify-content: center;
+    width: 100%;
+    margin-left: 0;
   }
 }

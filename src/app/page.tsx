@@ -58,7 +58,7 @@ export default function Home() {
   useEffect(() => {
     gsap.to(containerAnim.current, {
       opacity: 1,
-      scale: 1.75,
+      scale: 1,
       duration: 1,
     });
   }, []);
@@ -72,52 +72,39 @@ export default function Home() {
     <>
       <main className="hero">
         <div className="hero-grid" aria-hidden="true" />
-        <div ref={containerAnim} style={{ opacity: 0 }}>
-          <div
-            style={{
-              display: "flex",
-              justifySelf: "center",
-              margin: 5,
-            }}
-          ></div>
-          <div className="hero-content">
-            <h1
-              className="wordmark"
-              style={{
-                margin: 0,
-                marginBottom: 16,
-              }}
-            >
-              Paulo Leal Muller
-            </h1>
+        <div
+          ref={containerAnim}
+          className="hero-content"
+          style={{ opacity: 0 }}
+        >
+          <h1 className="wordmark">Paulo Leal Muller</h1>
 
-            <div className="cta-row">
-              <a
-                href="https://github.com/totalox"
-                target="_blank"
-                className="cta-outline"
-                onClick={animSoundPu}
-              >
-                <FaGithub />
-                Github
-              </a>
-              <a
-                href="https://www.linkedin.com/in/totalo/"
-                target="_blank"
-                className="cta-outline3"
-                onClick={animSoundPo}
-              >
-                <FaLinkedin />
-                Linkedin
-              </a>
-              <button
-                className="cta-outline2"
-                ref={buttonRef}
-                onClick={handledClick}
-              >
-                Click
-              </button>
-            </div>
+          <div className="cta-row">
+            <a
+              href="https://github.com/totalox"
+              target="_blank"
+              className="cta-outline"
+              onClick={animSoundPu}
+            >
+              <FaGithub />
+              Github
+            </a>
+            <a
+              href="https://www.linkedin.com/in/totalo/"
+              target="_blank"
+              className="cta-outline3"
+              onClick={animSoundPo}
+            >
+              <FaLinkedin />
+              Linkedin
+            </a>
+            <button
+              className="cta-outline2"
+              ref={buttonRef}
+              onClick={handledClick}
+            >
+              Click
+            </button>
           </div>
         </div>
       </main>
